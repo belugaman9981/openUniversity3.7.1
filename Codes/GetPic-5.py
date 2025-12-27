@@ -34,6 +34,11 @@ def downloadPics(htmlPic, headName):
         with open (str(headName) + '/' + fileName, 'wb') as f:
             f.write(picContent)
             
-    nextPage = re.findall("a class= 'page-next' href= '(.*?)'> 下一页</a>")
+    nextPage = re.findall("a class= 'page-next' href= '(.*?)'> 下一页</a>", htmlPic)
     
+    if nextPage:
+        for url in nextPage:
+            url = "https://www.ivsky.com/" + url
+            content = req.get(url= url, headers= headers).text
+            downloadPics(content, headName)
     
