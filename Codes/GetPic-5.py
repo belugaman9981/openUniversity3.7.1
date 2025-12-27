@@ -34,4 +34,6 @@ def downloadPics(htmlPic, headName):
         with open (str(headName) + '/' + fileName, 'wb') as f:
             f.write(picContent)
             
+    nextPage = re.findall("a class= 'page-next' href= '(.*?)'> 下一页</a>")
+    
     
